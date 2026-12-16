@@ -1,0 +1,68 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f8ff;
+  color: #172b4d;
+  text-align: center;
+}
+
+.navbar {
+  background: #ffffff;
+  padding: 18px;
+  color: #1769e0;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0866ff, #00b4ff);
+  color: white;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: 35px;
+}
+
+.btn {
+  display: inline-block;
+  background: #ffffff;
+  color: #0866ff;
+  padding: 13px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+#services {
+  padding: 35px 15px;
+}
+
+.service {
+  background: white;
+  margin: 15px auto;
+  padding: 22px;
+  border-radius: 12px;
+  max-width: 400px;
+  box-shadow: 0 3px 12px #dce5f5;
+}
+
+.contact {
+  padding: 40px 15px;
+  background: #e4efff;
+}
+
+.contact .btn {
+  background: #0879e8;
+  color: white;
+}
+
+footer {
+  padding: 20px;
+  background: #102b50;
+  color: white;
+}

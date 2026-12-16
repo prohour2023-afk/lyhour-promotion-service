@@ -1,206 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1266d5">
-  <meta name="description" content="Lyhour Promotion Service - TikTok promotion and social media support.">
-  <title>Lyhour Promotion Service</title>
-  <style>
-    :root {
-      --blue: #1266d5;
-      --blue-dark: #084ca8;
-      --pale: #edf5ff;
-      --ink: #12233d;
-      --muted: #64748b;
-      --white: #fff;
-      --line: #dce8f7;
-      --shadow: 0 14px 38px rgba(25, 82, 150, .10);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink); background: #f8fbff; line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1100px, 92%); margin: auto; }
-    header {
-      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94);
-      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
-    }
-    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { font-weight: 850; letter-spacing: -.5px; color: var(--blue-dark); }
-    .brand span { color: var(--ink); }
-    nav { display: flex; gap: 20px; align-items: center; font-size: .93rem; }
-    nav a:hover { color: var(--blue); }
-    .btn {
-      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
-      background: var(--blue); color: white; padding: 13px 19px; border-radius: 12px;
-      font-weight: 750; border: 0; cursor: pointer; box-shadow: 0 8px 20px rgba(18,102,213,.2);
-    }
-    .btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
-    .btn.light { background: white; color: var(--blue-dark); border: 1px solid var(--line); box-shadow: none; }
-    .hero { padding: 76px 0 64px; background: radial-gradient(circle at 85% 15%, #dcecff 0, transparent 34%), linear-gradient(135deg,#fff,#f0f7ff); }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; }
-    .eyebrow { color: var(--blue); font-weight: 800; text-transform: uppercase; letter-spacing: 1.6px; font-size: .78rem; }
-    h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.06; letter-spacing: -2px; margin: 14px 0 18px; }
-    h1 em { color: var(--blue); font-style: normal; }
-    .lead { color: var(--muted); font-size: 1.1rem; max-width: 570px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .hero-card { background: white; border: 1px solid var(--line); border-radius: 24px; padding: 26px; box-shadow: var(--shadow); }
-    .hero-card .symbol { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: var(--pale); color: var(--blue); font-size: 1.7rem; font-weight: 900; }
-    .hero-card h3 { margin: 18px 0 6px; font-size: 1.35rem; }
-    .hero-card p { margin: 0; color: var(--muted); }
-    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 22px; }
-    .stat { background: var(--pale); border-radius: 14px; padding: 13px 10px; text-align: center; }
-    .stat b { display: block; color: var(--blue-dark); font-size: 1.1rem; }
-    .stat small { color: var(--muted); }
-    section { padding: 70px 0; }
-    .section-head { text-align: center; max-width: 650px; margin: 0 auto 34px; }
-    .section-head h2 { font-size: clamp(1.8rem,4vw,2.7rem); margin: 8px 0; letter-spacing: -.8px; }
-    .section-head p { color: var(--muted); margin: 0; }
-    .services { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-    .service, .price-card { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 23px; box-shadow: var(--shadow); }
-    .service-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--pale); font-size: 1.35rem; }
-    .service h3 { margin: 14px 0 6px; }
-    .service p { color: var(--muted); margin: 0; font-size: .95rem; }
-    #pricing { background: #f0f6ff; }
-    .pricing { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-    .price-card { position: relative; }
-    .price-card.featured { border: 2px solid var(--blue); }
-    .tag { display: inline-block; color: var(--blue-dark); background: var(--pale); padding: 5px 10px; border-radius: 999px; font-size: .76rem; font-weight: 800; }
-    .price-card h3 { margin: 12px 0 2px; }
-    .price { font-size: 2rem; font-weight: 900; color: var(--blue-dark); margin: 5px 0 10px; }
-    .price small { font-size: .85rem; color: var(--muted); font-weight: 600; }
-    .price-card ul { color: var(--muted); padding-left: 19px; min-height: 78px; }
-    .price-card .btn { width: 100%; }
-    .note { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 20px; }
-    .contact-box { background: linear-gradient(135deg,#0b55b8,#1878ed); color: white; border-radius: 24px; padding: 38px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .contact-box h2 { margin: 0 0 8px; font-size: clamp(1.6rem,4vw,2.3rem); }
-    .contact-box p { margin: 0; color: #e1efff; }
-    .contact-box .btn { background: white; color: var(--blue-dark); box-shadow: none; white-space: nowrap; }
-    footer { padding: 26px 0; color: var(--muted); font-size: .9rem; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    @media (max-width: 760px) {
-      .nav { min-height: 62px; }
-      nav { gap: 12px; font-size: .82rem; }
-      nav a:nth-child(1) { display: none; }
-      .hero { padding: 54px 0 46px; }
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-card { max-width: 520px; }
-      section { padding: 54px 0; }
-      .services, .pricing { grid-template-columns: 1fr; }
-      .contact-box { padding: 28px; align-items: flex-start; flex-direction: column; }
-      .price-card ul { min-height: 0; }
-    }
-    @media (max-width: 390px) {
-      .brand { font-size: .9rem; }
-      nav { gap: 9px; }
-      nav a { font-size: .77rem; }
-      .btn { width: 100%; }
-      .actions { flex-direction: column; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#home">LYHOUR <span>PROMOTION</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+=>Hem//&)3!8/!7hvsusguhd:
+{
+  box-sizing: border-box;
+}
 
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Social media promotion</div>
-          <h1>Grow your social presence with <em>confidence.</em></h1>
-          <p class="lead">Welcome to Lyhour Promotion Service. Explore our social media services and choose a package that fits your needs.</p>
-          <div class="actions">
-            <a class="btn" href="#pricing">Explore packages →</a>
-            <a class="btn light" href="https://t.me/Leang_Lyhour" target="_blank" rel="noopener">Order on Telegram</a>
-          </div>
-        </div>
-        <div class="hero-card">
-          <div class="symbol">LP</div>
-          <h3>Lyhour Promotion Service</h3>
-          <p>Simple ordering, clear packages, and friendly customer support.</p>
-          <div class="stats">
-            <div class="stat"><b>Easy</b><small>Ordering</small></div>
-            <div class="stat"><b>Clear</b><small>Packages</small></div>
-            <div class="stat"><b>Direct</b><small>Support</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f8ff;
+  color: #172b4d;
+  text-align: center;
+}
 
-    <section id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">What we offer</div>
-          <h2>Our Services</h2>
-          <p>Choose a service and contact us on Telegram to confirm availability and details.</p>
-        </div>
-        <div class="services">
-          <article class="service"><div class="service-icon">▶</div><h3>TikTok Views</h3><p>Promotion packages to help increase video visibility.</p></article>
-          <article class="service"><div class="service-icon">♥</div><h3>TikTok Likes</h3><p>Engagement packages for your TikTok content.</p></article>
-          <article class="service"><div class="service-icon">＋</div><h3>TikTok Followers</h3><p>Follower promotion options for your profile.</p></article>
-          <article class="service"><div class="service-icon">✂</div><h3>Video Promotion</h3><p>Support for promoting selected videos and content.</p></article>
-          <article class="service"><div class="service-icon">◎</div><h3>Social Media Support</h3><p>Ask us about available social media services.</p></article>
-          <article class="service"><div class="service-icon">☏</div><h3>Customer Support</h3><p>Contact us directly for ordering help and questions.</p></article>
-        </div>
-      </div>
-    </section>
+.navbar {
+  background: #ffffff;
+  padding: 18px;
+  color: #1769e0;
+}
 
-    <section id="pricing">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Simple pricing</div>
-          <h2>Promotion Packages</h2>
-          <p>Select a package to prepare an order message on Telegram.</p>
-        </div>
-        <div class="pricing">
-          <article class="price-card"><span class="tag">STARTER</span><h3>Basic Package</h3><div class="price">$1.50</div><ul><li>1K–2K views</li><li>700–1K likes</li></ul><a class="btn order" data-package="Basic Package — $1.50">Order this package</a></article>
-          <article class="price-card"><span class="tag">POPULAR</span><h3>Standard Package</h3><div class="price">$4</div><ul><li>2K–4K views</li><li>1K–1.4K likes</li></ul><a class="btn order" data-package="Standard Package — $4">Order this package</a></article>
-          <article class="price-card"><span class="tag">VALUE</span><h3>Growth Package</h3><div class="price">$6</div><ul><li>4K–5K views</li><li>1.5K–2K likes</li></ul><a class="btn order" data-package="Growth Package — $6">Order this package</a></article>
-          <article class="price-card"><span class="tag">PRIME</span><h3>Pro Package</h3><div class="price">$8</div><ul><li>5K–6K views</li><li>2K–2.5K likes</li></ul><a class="btn order" data-package="Pro Package — $8">Order this package</a></article>
-          <article class="price-card featured"><span class="tag">BEST VALUE</span><h3>Premium Package</h3><div class="price">$10</div><ul><li>6K–7K views</li><li>3K–4K likes</li></ul><a class="btn order" data-package="Premium Package — $10">Order this package</a></article>
-          <article class="price-card"><span class="tag">MAX</span><h3>Ultimate Package</h3><div class="price">$12</div><ul><li>7K–8K views</li><li>4K–5K likes</li></ul><a class="btn order" data-package="Ultimate Package — $12">Order this package</a></article>
-        </div>
-        <p class="note">Package quantities and prices are examples based on the details provided earlier. Please confirm current availability and terms with us before payment.</p>
-      </div>
-    </section>
+.hero {
+  background: linear-gradient(135deg, #0866ff, #00b4ff);
+  color: white;
+  padding: 75px 20px;
+}
 
-    <section id="contact">
-      <div class="wrap">
-        <div class="contact-box">
-          <div><h2>Ready to place an order?</h2><p>Message Lyhour Promotion Service on Telegram.</p></div>
-          <a class="btn" href="https://t.me/Leang_Lyhour" target="_blank" rel="noopener">Contact on Telegram →</a>
-        </div>
-      </div>
-    </section>
-  </main>
+.hero h1 {
+  font-size: 35px;
+}
 
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© <span id="year"></span> Lyhour Promotion Service</span>
-      <span>White & Blue • Social Media Promotion</span>
-    </div>
-  </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const telegramUsername = "Leang_Lyhour";
-    document.querySelectorAll(".order").forEach(button => {
-      const packageName = button.dataset.package;
-      const message = `Hello Lyhour Promotion Service! I would like to order: ${packageName}. Please help me with the next steps.`;
-      button.href = `https://t.me/${telegramUsername}?text=${encodeURIComponent(message)}`;
-      button.target = "_blank";
-      button.rel = "noopener";
-    });
-  </script>
-</body>
-</html>
+.btn {
+  display: inline-block;
+  background: #ffffff;
+  color: #0866ff;
+  padding: 13px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+#services {
+  padding: 35px 15px;
+}
+
+.service {
+  background: white;
+  margin: 15px auto;
+  padding: 22px;
+  border-radius: 12px;
+  max-width: 400px;
+  box-shadow: 0 3px 12px #dce5f5;
+}
+
+.contact {
+  padding: 40px 15px;
+  background: #e4efff;
+}
+
+.contact .btn {
+  background: #0879e8;
+  color: white;
+}
+
+footer {
+  padding: 20px;
+  background: #102b50;
+  color: white;
+}
